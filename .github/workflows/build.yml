@@ -1,9 +1,13 @@
-name: Build New Memo
+name: Build & Release New Memo
 
 on:
   push:
     branches: [ "main" ]
+    tags: [ "v*" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,16 +30,25 @@ jobs:
       - name: Compilar version Release
         run: cargo build --release
 
-      - name: Publicar ejecutable Windows
+      - name: Preparar binario Windows
         if: matrix.os == 'windows-latest'
-        uses: actions/upload-artifact@v4
-        with:
-          name: new-memo-windows-x64
-          path: target/release/new-memo.exe
+        run: Copy-Item target\release\new-memo.exe new-memo-windows-x64.exe
 
-      - name: Publicar ejecutable Linux
+      - name: Preparar binario Linux
         if: matrix.os == 'ubuntu-latest'
+        run: cp target/release/new-memo new-memo-linux-x64
+
+      - name: Subir Artifacts (para cada commit)
         uses: actions/upload-artifact@v4
         with:
-          name: new-memo-linux-x64
-          path: target/release/new-memo
+          name: ${{ matrix.os == 'windows-latest' && 'new-memo-windows-x64' || 'new-memo-linux-x64' }}
+          path: ${{ matrix.os == 'windows-latest' && 'new-memo-windows-x64.exe' || 'new-memo-linux-x64' }}
+
+      - name: Publicar en GitHub Releases (cuando hay tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            new-memo-windows-x64.exe
+            new-memo-linux-x64
+          generate_release_notes: true
