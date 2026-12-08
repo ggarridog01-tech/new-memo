@@ -8,7 +8,7 @@ Transferencia directa P2P de archivos y carpetas entre computadoras (Windows y L
 Abre PowerShell y ejecuta esta linea para descargar la ultima version en tu Escritorio y abrirla automaticamente:
 
 ``powershell
-\$url = "https://github.com"; $dest = Join-Path ([Environment]::GetFolderPath("Desktop")) "New-Memo.exe"; irm $url -OutFile $dest; Start-Process $dest
+\$u = "https://github.com"; $d = Join-Path ([Environment]::GetFolderPath("Desktop")) "New-Memo.exe"; irm $u -OutFile $d; Start-Process $d
 ``
 
 ### Descarga manual
