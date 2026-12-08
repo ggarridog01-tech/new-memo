@@ -1,6 +1,6 @@
 [package]
 name = "new-memo"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "New Memo: Transferencia P2P directa, cifrada y reanudable"
 
