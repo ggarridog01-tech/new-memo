@@ -1,6 +1,6 @@
 [package]
 name = "new-memo"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "New Memo: Transferencia P2P directa, cifrada y reanudable"
 
@@ -13,3 +13,7 @@ iroh = "0.35"
 iroh-blobs = "0.35"
 tokio = { version = "1.40", features = ["full"] }
 futures-lite = "2.3"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
